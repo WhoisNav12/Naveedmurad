@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About | Naveed Murad</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="nav-left">
+      <a href="projects.html">Projects</a>
+    </div>
+
+    <div class="logo">
+      <a href="index.html"><img src="Images/my logo.png" alt="Logo"></a>
+    </div>
+
+    <div class="nav-right">
+      <a href="about.html" class="active">About</a>
+    </div>
+
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="mobile-menu">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+    </div>
+  </nav>
+
+  <!-- About Section -->
+<section class="about-section about-with-image">
+  <div class="about-text">
+    <h2>Who is <strong>Naveed</strong>?</h2>
+    <p>
+      Hey, I'm <strong>Naveed Murad</strong> — an aspiring content creator and filmmaker passionate about visual storytelling,
+      creativity, and the art of crafting emotion through motion.  
+    </p>
+    <br>
+    <p>
+      I love exploring the intersection of <strong>film, design, and technology</strong> — whether it’s capturing the perfect shot,
+      editing visuals that resonate, or designing experiences that leave a mark. Every project I take on is a chance
+      to grow, experiment, and connect through creativity.
+    </p>
+    <p>
+      Currently, I’m building a portfolio that reflects my journey — from small creative experiments to bigger narrative-driven works.
+      My goal is to evolve into a filmmaker and creative producer capable of telling stories that inspire and entertain.
+    </p>
+
+    <a href="contact.html" class="cta-button" style="margin-top:40px;">Let’s Connect</a>
+  </div>
+
+<div class="skills-grid">
+  <div class="skill-card">
+    <i class="icon">🎥</i>
+    <h3>Video Production</h3>
+  </div>
+  <div class="skill-card">
+    <i class="icon">📸</i>
+    <h3>Cinematography</h3>
+  </div>
+  <div class="skill-card">
+    <i class="icon">🎨</i>
+    <h3>Color Grading</h3>
+  </div>
+  <div class="skill-card">
+    <i class="icon">💻</i>
+    <h3>Visual Storytelling</h3>
+  </div>
+</div>
+</section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="logofooter"><img src="Images/my logo.png" alt=""></div>
+      <p class="footer-text">© 2025 Naveed Murad. All rights reserved.</p>
+      <div class="social-links">
+        <a href="https://www.instagram.com/nav.jzx/" target="_blank" aria-label="Instagram">
+          <img src="Images/basil--instagram-outline.png" alt="Instagram">
+        </a>
+        <a href="https://bh.linkedin.com/in/naveed-murad-4b8385367" target="_blank" aria-label="LinkedIn">
+          <img src="Images/mingcute--linkedin-line.png" alt="LinkedIn">
+        </a>
+        <a href="mailto:Naveedmurad230@gmail.com" aria-label="Email">
+          <img src="Images/basil--gmail-outline.png" alt="Email">
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS for Menu & Cursor -->
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+      hamburger.classList.toggle('open');
+    });
+
+    const glow = document.createElement('div');
+    glow.classList.add('cursor-glow');
+    document.body.appendChild(glow);
+
+    let mouseX = 0, mouseY = 0, posX = 0, posY = 0, lastX = 0, lastY = 0;
+    let scaleX = 1, scaleY = 1;
+    const speed = 0.2, maxStretch = 0.3;
+
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animate() {
+      posX += (mouseX - posX) * speed;
+      posY += (mouseY - posY) * speed;
+
+      const dx = mouseX - lastX;
+      const dy = mouseY - lastY;
+      const distance = Math.sqrt(dx*dx + dy*dy);
+      const stretch = Math.min(distance / 100, maxStretch);
+
+      scaleX = 1 + Math.abs(stretch * (dx / (distance || 1)));
+      scaleY = 1 + Math.abs(stretch * (dy / (distance || 1)));
+
+      glow.style.left = `${posX}px`;
+      glow.style.top = `${posY}px`;
+      glow.style.transform = `scale(${scaleX}, ${scaleY})`;
+
+      lastX = posX;
+      lastY = posY;
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>

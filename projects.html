@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projects | Naveed Murad</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+  <nav>
+    <div class="nav-left">
+      <a href="projects.html" class="active">Projects</a>
+    </div>
+
+    <div class="logo">
+      <a href="index.html"><img src="Images/my logo.png" alt="Logo"></a>
+    </div>
+
+    <div class="nav-right">
+      <a href="about.html">About</a>
+    </div>
+
+    <!-- Hamburger Menu for Mobile -->
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Mobile menu links -->
+    <div class="mobile-menu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+    </div>
+  </nav>
+
+<section class="projects-section">
+  <h2 class="projects-title">My Work</h2>
+  <p class="projects-description">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
+    Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+  </p>
+
+  <div class="projects-grid">
+    <div class="project-card">
+      <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop></video>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing</p>
+    </div>
+    <div class="project-card">
+      <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop></video>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing</p>
+    </div>
+    <div class="project-card">
+      <video src="https://www.w3schools.com/html/mov_bbb.mp4"  muted loop></video>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing</p>
+    </div>
+    <div class="project-card">
+      <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop></video>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing</p>
+    </div>
+    <div class="project-card">
+      <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop></video>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing</p>
+    </div>
+    <div class="project-card">
+      <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop></video>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing</p>
+    </div>
+  </div>
+
+  <div class="contact-cta">
+    <p>Want To Create Together?</p>
+    <a href="contact.html" class="cta-button">Get In Touch</a>
+  </div>
+</section>
+
+</body>
+
+
+
+
+<footer class="footer">
+  <div class="footer-content">
+    <div class="logofooter"><img src="Images/my logo.png" alt=""></div>
+    <p class="footer-text">© 2025 Naveed Murad. All rights reserved.</p>
+    <div class="social-links">
+
+      <a href="https://www.instagram.com/nav.jzx/" target="_blank" aria-label="Instagram">
+        <img src="Images/basil--instagram-outline.png" alt="Instagram">
+      </a>
+      <a href="https://bh.linkedin.com/in/naveed-murad-4b8385367" target="_blank" aria-label="LinkedIn">
+        <img src="Images/mingcute--linkedin-line.png" alt="LinkedIn">
+      </a>
+      <a href="mailto:Naveedmurad230@gmail.com" aria-label="Email">
+        <img src="Images/basil--gmail-outline.png" alt="Email">
+      </a>
+    </div>
+  </div>
+</footer>
+
+
+
+
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+    const mobileMenu = document.querySelector('.mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+      hamburger.classList.toggle('open');
+    });
+
+    const glow = document.createElement('div');
+glow.classList.add('cursor-glow');
+document.body.appendChild(glow);
+
+let mouseX = 0, mouseY = 0;
+let posX = 0, posY = 0;
+let lastX = 0, lastY = 0;
+let scaleX = 1, scaleY = 1;
+
+const speed = 0.2;
+const maxStretch = 0.3;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function animate() {
+  // Smooth follow
+  posX += (mouseX - posX) * speed;
+  posY += (mouseY - posY) * speed;
+
+  // Velocity
+  const dx = mouseX - lastX;
+  const dy = mouseY - lastY;
+  const distance = Math.sqrt(dx*dx + dy*dy);
+
+  const stretch = Math.min(distance / 100, maxStretch);
+
+  // Fluid scaling, never invert
+  scaleX = 1 + Math.abs(stretch * (dx / (distance || 1)));
+  scaleY = 1 + Math.abs(stretch * (dy / (distance || 1)));
+
+  // Set position and scale
+  glow.style.left = `${posX}px`;
+  glow.style.top = `${posY}px`;
+  glow.style.transform = `scale(${scaleX}, ${scaleY})`;
+
+  lastX = posX;
+  lastY = posY;
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+ const projectCards = document.querySelectorAll('.project-card');
+
+  projectCards.forEach(card => {
+    const video = card.querySelector('video');
+    video.pause(); // make sure it’s not playing initially
+
+    card.addEventListener('mouseenter', () => {
+      video.currentTime = 0; // start from beginning if you like
+      video.play();
+    });
+
+    card.addEventListener('mouseleave', () => {
+      video.pause();
+      video.currentTime = 0; // resets when hover ends
+    });
+  });
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const projectCards = document.querySelectorAll('.project-card');
+  const isMobile = window.matchMedia("(max-width: 768px)").matches || 'ontouchstart' in window;
+
+  projectCards.forEach(card => {
+    const video = card.querySelector('video');
+    
+    if (isMobile) {
+      // 📱 Mobile: autoplay muted videos
+      video.muted = true; // ensure muted
+      video.loop = true;  // ensure looping
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(error => {
+          console.log("Autoplay failed:", error);
+        });
+      }
+    } else {
+      // 💻 Desktop: play on hover only
+      video.pause();
+
+      card.addEventListener('mouseenter', () => {
+        video.currentTime = 0;
+        video.play();
+      });
+
+      card.addEventListener('mouseleave', () => {
+        video.pause();
+        video.currentTime = 0;
+      });
+    }
+  });
+});
+
+
+
+  </script>
+</body>
+</html>
